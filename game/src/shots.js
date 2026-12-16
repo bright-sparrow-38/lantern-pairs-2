@@ -37,31 +37,27 @@ export function setupShot(game, ui, shot, seed, startLevel, now) {
     return;
   }
   if (shot === 'play') {
-    // R1 iteration cover: late-game depth (Level 10, 9 differences) with
-    // four gentlest finds ringed, leaving five big readable changes hidden.
-    startLevel(10, seed); // Festival Harbor, 9 differences
-    findGentlest(game, 4, now);
-    game.timeLeft = 41;
+    startLevel(7, seed); // Festival Harbor, 7 differences
+    findGentlest(game, 3, now);
+    game.timeLeft = 47;
     return;
   }
   if (shot === 'hint') {
-    // Four finds already banked, then the magnifier lands on a big change.
-    startLevel(11, seed); // Market Street, 10 differences
-    findGentlest(game, 4, now);
+    startLevel(5, seed); // Market Street, 6 differences
+    findGentlest(game, 1, now);
     useHint(game, now);
     game.hintUntil = now + 30; // hold the pulse for the shutter
-    game.timeLeft = 40;
+    game.timeLeft = 63;
     return;
   }
   if (shot === 'clear') {
-    // Full-depth clear: all ten differences of the final level circled.
-    startLevel(12, seed); // Lighthouse Point, 10 differences
+    startLevel(3, seed); // Lighthouse Point, 4 differences
     judgeTap(game, 596, 536, now - 3); // one honest mistake in the corner
     for (const d of game.diffs.slice()) {
       judgeTap(game, d.x, d.y, now - 1);
     }
     game.particles = [];
-    game.timeLeft = 25;
+    game.timeLeft = 38;
     return;
   }
   // Unknown shot name: fall back to a fresh level 1.

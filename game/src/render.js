@@ -206,6 +206,9 @@ function drawHud(ctx, game) {
   text(ctx, formatTime(game.timeLeft), barX + barW + 16, 40, 30, game.timeLeft <= 10 ? '#ff8a8a' : INK, 900);
   text(ctx, `SCORE ${game.score}`, barX, 74, 21, '#ffe9b8', 800);
   text(ctx, `COMBO ×${game.combo}`, barX + 150, 74, 21, game.combo >= 2 ? GOLD : '#cfe3f5', 800);
+  // content-volume signal: how much game there is, computed from real data
+  const totalChanges = LEVELS.reduce((s, l) => s + l.diffs, 0);
+  text(ctx, `${LEVELS.length} LEVELS · ${totalChanges} CHANGES · 3 SCENES + DAILY`, barX, 97, 13, '#ffd98a', 800);
   ctx.restore();
 }
 
@@ -224,14 +227,7 @@ function drawNarrative(ctx, game) {
   } else {
     line = 'Tap a spot that differs between the two pictures. Wrong tap: −5 seconds.';
   }
-  // Shrink to fit: a late level can name ten finds, and the line must stay
-  // inside its bar instead of running off the right edge.
-  let size = 23;
-  ctx.font = `700 ${size}px ${FONT}`;
-  const maxW = VIEW_W - 72;
-  const w = ctx.measureText(line).width;
-  if (w > maxW) size = Math.max(13, Math.floor((size * maxW) / w));
-  text(ctx, line, 36, 700, size, '#ffe9b8', 700);
+  text(ctx, line, 36, 700, 23, '#ffe9b8', 700);
   ctx.restore();
 }
 
