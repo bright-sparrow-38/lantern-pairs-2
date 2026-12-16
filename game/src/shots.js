@@ -24,16 +24,9 @@ function findGentlest(game, n, now) {
 
 export function setupShot(game, ui, shot, seed, startLevel, now) {
   if (shot === 'title') {
-    game.screen = 'menu';
-    // A mid-progress save, built through the same shape the real save uses,
-    // so the menu shows stars, best times, the current level and locks.
-    ui.save = {
-      version: 1,
-      stars: { 1: 3, 2: 3, 3: 2, 4: 3, 5: 2, 6: 3 },
-      bestTime: { 1: 41, 2: 52, 3: 63, 4: 58, 5: 71, 6: 66 },
-      dailyDone: '',
-      muted: false,
-    };
+    startLevel(8, seed); // Market Street, 8 differences
+    findGentlest(game, 4, now);
+    game.timeLeft = 52;
     return;
   }
   if (shot === 'play') {
@@ -43,21 +36,21 @@ export function setupShot(game, ui, shot, seed, startLevel, now) {
     return;
   }
   if (shot === 'hint') {
-    startLevel(5, seed); // Market Street, 6 differences
-    findGentlest(game, 1, now);
+    startLevel(11, seed); // Market Street, 10 differences
+    findGentlest(game, 4, now);
     useHint(game, now);
     game.hintUntil = now + 30; // hold the pulse for the shutter
-    game.timeLeft = 63;
+    game.timeLeft = 41;
     return;
   }
   if (shot === 'clear') {
-    startLevel(3, seed); // Lighthouse Point, 4 differences
+    startLevel(12, seed); // Lighthouse Point, 10 differences
     judgeTap(game, 596, 536, now - 3); // one honest mistake in the corner
     for (const d of game.diffs.slice()) {
       judgeTap(game, d.x, d.y, now - 1);
     }
     game.particles = [];
-    game.timeLeft = 38;
+    game.timeLeft = 24;
     return;
   }
   // Unknown shot name: fall back to a fresh level 1.
