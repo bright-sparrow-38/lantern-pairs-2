@@ -224,7 +224,14 @@ function drawNarrative(ctx, game) {
   } else {
     line = 'Tap a spot that differs between the two pictures. Wrong tap: −5 seconds.';
   }
-  text(ctx, line, 36, 700, 23, '#ffe9b8', 700);
+  // Shrink to fit: a late level can name ten finds, and the line must stay
+  // inside its bar instead of running off the right edge.
+  let size = 23;
+  ctx.font = `700 ${size}px ${FONT}`;
+  const maxW = VIEW_W - 72;
+  const w = ctx.measureText(line).width;
+  if (w > maxW) size = Math.max(13, Math.floor((size * maxW) / w));
+  text(ctx, line, 36, 700, size, '#ffe9b8', 700);
   ctx.restore();
 }
 
